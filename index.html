@@ -1,0 +1,898 @@
+
+<!DOCTYPE PixelPulsePackages>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Editing Packages — PKR Pricing</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --basic: #3b82f6;
+    --standard: #10b981;
+    --premium: #f59e0b;
+    --elite: #ec4899;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --white: #ffffff;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  /* Header */
+  .logo-area {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }ß
+
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    padding: 12px 20px;
+    border-radius: 999px;
+    max-width: 420px;
+    width: 100%;
+  }
+
+  .brand-copy {
+    text-align: left;
+  }
+
+  .brand-image {
+    width: 64px;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    object-fit: contain;
+    background: rgba(255,255,255,0.05);
+    padding: 10px;
+  }
+
+  .brand-copy strong {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+
+  .brand-copy span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 96px);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  h1 span {
+    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+    color: transparent;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  /* Cards grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 540px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.04;
+    transition: opacity 0.3s ease;
+  }
+
+  .card:hover::after { opacity: 0.08; }
+
+  .card:nth-child(1) { --accent: var(--basic); animation-delay: 0.1s; }
+  .card:nth-child(2) { --accent: var(--standard); animation-delay: 0.2s; }
+  .card:nth-child(3) { --accent: var(--premium); animation-delay: 0.3s; border-color: rgba(245,158,11,0.25); }
+  .card:nth-child(4) { --accent: var(--elite); animation-delay: 0.4s; }
+
+  .card:nth-child(3) { background: #14120a; }
+
+  .popular-tag {
+    position: absolute;
+    top: 16px; right: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--premium);
+    color: #000;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .plan-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--accent);
+    opacity: 0.15;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .plan-icon::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 4px;
+    background: var(--accent);
+    opacity: 0.8;
+  }
+
+  .plan-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .plan-tagline {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .price-block {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .per-video {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .price sup {
+    font-size: 18px;
+    vertical-align: super;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  .monthly-bundle {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .monthly-bundle span {
+    color: var(--muted);
+    font-weight: 300;
+    text-decoration: line-through;
+    margin-left: 4px;
+  }
+
+  /* Features */
+  .features {
+    list-style: none;
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .features li {
+    font-size: 13px;
+    color: #b0b0c0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+  }
+
+  .features li::before {
+    content: '';
+    width: 16px; height: 16px;
+    min-width: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.2;
+    margin-top: 1px;
+    position: relative;
+  }
+
+  .features li.check::before {
+    opacity: 1;
+    background: var(--accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3E%3Cpath d='M13 4L6.5 11 3 7.5'  stroke='%23000' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: cover;
+  }
+
+  .features li.no {
+    opacity: 0.35;
+  }
+
+  .features li.no::before {
+    background: var(--muted);
+    opacity: 0.3;
+  }
+
+  /* Section label */
+  .feat-section {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 14px 0 6px;
+  }
+
+  /* CTA */
+  .cta {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .card:nth-child(3) .cta {
+    background: var(--premium);
+    color: #000;
+    border-color: var(--premium);
+  }
+
+  .cta:hover {
+    background: var(--accent);
+    color: #000;
+  }
+
+  /* Bundle comparison table */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 6px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    animation: fadeUp 0.8s 0.7s ease both;
+    margin-bottom: 48px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    background: #0d0d14;
+  }
+
+  th {
+    padding: 16px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th:not(:first-child) { text-align: center; }
+
+  th.basic-h { color: var(--basic); }
+  th.standard-h { color: var(--standard); }
+  th.premium-h { color: var(--premium); }
+  th.elite-h { color: var(--elite); }
+
+  td {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: #b0b0c0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    text-align: center;
+  }
+
+  td:first-child {
+    text-align: left;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .tick { color: #10b981; font-size: 16px; }
+  .cross { color: #374151; font-size: 16px; }
+  .val { color: var(--white); font-weight: 600; font-family: 'DM Mono', monospace; font-size: 12px; }
+
+  .group-row td {
+    background: #0d0d14;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 20px;
+    text-align: left;
+  }
+
+  /* Notes */
+  .notes {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    animation: fadeUp 0.8s 0.8s ease both;
+  }
+
+  .notes h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .notes ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .notes ul li {
+    font-size: 13px;
+    color: var(--muted);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .notes ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--border);
+  }
+
+  .contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 48px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @media (max-width: 720px) {
+    .contact-section { grid-template-columns: 1fr; }
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 24px;
+  }
+
+  .contact-card h2,
+  .footer h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .contact-card p,
+  .footer p,
+  .footer span,
+  .footer a {
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .contact-details {
+    display: grid;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .contact-details div {
+    font-size: 14px;
+  }
+
+  .contact-details strong {
+    color: var(--white);
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .contact-button {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: var(--basic);
+    color: #000;
+    border: none;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .contact-button:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
+
+  .contact-details a,
+  .footer-links a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact-details a:hover,
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .footer {
+    margin-top: 40px;
+    padding: 30px 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+ <!-- ── LOGO AREA ── -->
+
+  <div class="logo-area">
+    <div class="brand-logo">
+      <img src="logo.png" alt="PixelPulse Productions logo" class="brand-image">
+      <div class="brand-copy">
+        <strong>PixelPulse Productions</strong>
+        <span>Video editing for social brands</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">PixelPulseProductions · Pricing · 2026</div>
+    <h1>Video Editing<br><span>Packages</span></h1>
+    <p class="subtitle">Short Reels &amp; Social Media Content · 30 Videos/Month Plans Available</p>
+  </div>
+
+  <!-- 4 Plan Cards -->
+  <div class="grid">
+
+    <!-- BASIC -->
+    <div class="card">
+      <div class="plan-icon"></div>
+      <div class="plan-name">Basic</div>
+      <div class="plan-tagline">Simple cuts, fast delivery</div>
+      <div class="price-block">
+        <div class="per-video">Per Video</div>
+        <div class="price"><sup>PKR </sup>1,500</div>
+        <div class="monthly-bundle">PKR 38,000/mo for 30 <span>45,000</span></div>
+      </div>
+      <p class="feat-section">Editing</p>
+      <ul class="features">
+        <li class="check">Cuts &amp; trim</li>
+        <li class="check">1 transition style</li>
+        <li class="check">Royalty-free music</li>
+        <li class="check">Text overlay / caption</li>
+        <li class="check">1080p vertical export</li>
+        <li class="no">Colour grading</li>
+        <li class="no">Motion graphics</li>
+        <li class="no">Sound effects</li>
+      </ul>
+      <p class="feat-section">Terms</p>
+      <ul class="features">
+        <li class="check">1 revision</li>
+        <li class="check">2–3 day delivery</li>
+        <li class="no">Source files</li>
+      </ul>
+      <button class="cta">Select Basic</button>
+    </div>
+
+    <!-- STANDARD -->
+    <div class="card">
+      <div class="plan-icon"></div>
+      <div class="plan-name">Standard</div>
+      <div class="plan-tagline">Polished, engaging reels</div>
+      <div class="price-block">
+        <div class="per-video">Per Video</div>
+        <div class="price"><sup>PKR </sup>2,500</div>
+        <div class="monthly-bundle">PKR 63,000/mo for 30 <span>75,000</span></div>
+      </div>
+      <p class="feat-section">Editing</p>
+      <ul class="features">
+        <li class="check">Everything in Basic</li>
+        <li class="check">Colour correction</li>
+        <li class="check">Dynamic transitions</li>
+        <li class="check">Animated captions</li>
+        <li class="check">Sound effects</li>
+        <li class="check">Hook intro edit</li>
+        <li class="no">Custom motion graphics</li>
+        <li class="no">VFX</li>
+      </ul>
+      <p class="feat-section">Terms</p>
+      <ul class="features">
+        <li class="check">2 revisions</li>
+        <li class="check">3–4 day delivery</li>
+        <li class="no">Source files</li>
+      </ul>
+      <button class="cta">Select Standard</button>
+    </div>
+
+    <!-- PREMIUM (popular) -->
+    <div class="card">
+      <div class="popular-tag">Most Popular</div>
+      <div class="plan-icon"></div>
+      <div class="plan-name">Premium</div>
+      <div class="plan-tagline">Cinematic branded content</div>
+      <div class="price-block">
+        <div class="per-video">Per Video</div>
+        <div class="price"><sup>PKR </sup>5,500</div>
+        <div class="monthly-bundle">PKR 1,40,000/mo for 30 <span>1,65,000</span></div>
+      </div>
+      <p class="feat-section">Editing</p>
+      <ul class="features">
+        <li class="check">Everything in Standard</li>
+        <li class="check">Cinematic colour grading</li>
+        <li class="check">Custom motion graphics</li>
+        <li class="check">Voiceover sync</li>
+        <li class="check">Basic VFX</li>
+        <li class="check">Intro / outro (template)</li>
+        <li class="check">Multi-platform export</li>
+        <li class="no">Custom branding kit</li>
+      </ul>
+      <p class="feat-section">Terms</p>
+      <ul class="features">
+        <li class="check">3 revisions</li>
+        <li class="check">4–5 day delivery</li>
+        <li class="no">Source files</li>
+      </ul>
+      <button class="cta">Select Premium</button>
+    </div>
+
+    <!-- ELITE -->
+    <div class="card">
+      <div class="plan-icon"></div>
+      <div class="plan-name">Elite</div>
+      <div class="plan-tagline">Agency-level production</div>
+      <div class="price-block">
+        <div class="per-video">Per Video</div>
+        <div class="price"><sup>PKR </sup>10,000</div>
+        <div class="monthly-bundle">PKR 2,55,000/mo for 30 <span>3,00,000</span></div>
+      </div>
+      <p class="feat-section">Editing</p>
+      <ul class="features">
+        <li class="check">Everything in Premium</li>
+        <li class="check">Advanced VFX</li>
+        <li class="check">Custom branded intro/outro</li>
+        <li class="check">Thumbnail design</li>
+        <li class="check">Licensed music</li>
+        <li class="check">3 platform reformats</li>
+        <li class="check">Priority support</li>
+        <li class="check">Source files included</li>
+      </ul>
+      <p class="feat-section">Terms</p>
+      <ul class="features">
+        <li class="check">Unlimited revisions</li>
+        <li class="check">5–7 day delivery</li>
+        <li class="check">Source files ✓</li>
+      </ul>
+      <button class="cta">Select Elite</button>
+    </div>
+
+
+  </div>
+
+  <div class="contact-section">
+    <div class="contact-card">
+      <h2>Contact Us</h2>
+      <p>Ready to turn your footage into high-impact social content? Share your project details, and we’ll match you with the best plan for consistent publishing.</p>
+      <div class="contact-details">
+        <div>
+          <strong>Phone</strong>
+          <a href="https://wa.me/923339353205" target="_blank" rel="noopener">+92 300 333 935 3205</a>
+        </div>
+        <div>
+          <strong>Email</strong>
+          <a href="mailto:pixelpulseproductions91@gmail.com">pixelpulseproductions91@gmail.com</a>
+        </div>
+        <div>
+          <strong>Location</strong>
+          Karachi, Pakistan
+        </div>
+      </div>
+      <button class="contact-button">Get a Quote</button>
+    </div>
+    <div class="contact-card">
+      <h2>Project Brief</h2>
+      <p>Tell us your target platform, content volume, and style goals. We handle editing, motion design, colour grading, and rapid delivery so your channels stay consistent.</p>
+      <div class="contact-details">
+        <div>
+          <strong>Platforms</strong>
+          Instagram Reels, TikTok, YouTube Shorts
+        </div>
+        <div>
+          <strong>Turnaround</strong>
+          2–7 days depending on plan
+        </div>
+        <div>
+          <strong>Support</strong>
+          WhatsApp, email, and project management
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison Table -->
+
+  <div class="section-title">Full Comparison</div>
+  <p class="section-sub">See exactly what's included across all four plans</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="basic-h">Basic</th>
+          <th class="standard-h">Standard</th>
+          <th class="premium-h">Premium</th>
+          <th class="elite-h">Elite</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group-row"><td colspan="5">Pricing</td></tr>
+        <tr><td>Per Video</td><td class="val">1,500</td><td class="val">2,500</td><td class="val">5,500</td><td class="val">10,000</td></tr>
+        <tr><td>30 Videos/Month Bundle</td><td class="val">38,000</td><td class="val">63,000</td><td class="val">1,40,000</td><td class="val">2,55,000</td></tr>
+        <tr><td>Saving on Bundle</td><td class="val">7,000</td><td class="val">12,000</td><td class="val">25,000</td><td class="val">45,000</td></tr>
+
+
+    <tr class="group-row"><td colspan="5">General</td></tr>
+    <tr><td>Video Length</td><td>Under 60s</td><td>Under 90s</td><td>Under 3 min</td><td>Up to 5 min</td></tr>
+    <tr><td>Output Format</td><td>MP4 1080p</td><td>MP4 1080p</td><td>MP4 4K</td><td>MP4/MOV 4K</td></tr>
+    <tr><td>Revisions</td><td class="val">1</td><td class="val">2</td><td class="val">3</td><td class="val">Unlimited</td></tr>
+    <tr><td>Delivery Time</td><td>2–3 days</td><td>3–4 days</td><td>4–5 days</td><td>5–7 days</td></tr>
+
+    <tr class="group-row"><td colspan="5">Editing</td></tr>
+    <tr><td>Cuts &amp; Trim</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+    <tr><td>Dynamic Transitions</td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+    <tr><td>Hook Intro Edit</td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+    <tr><td>Multi-Camera Edit</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+
+    <tr class="group-row"><td colspan="5">Visuals</td></tr>
+    <tr><td>Colour Correction</td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+    <tr><td>Cinematic Colour Grading</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+    <tr><td>Motion Graphics</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+    <tr><td>VFX</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td>Basic</td><td>Advanced</td></tr>
+    <tr><td>Intro / Outro</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td>Template</td><td>Custom</td></tr>
+    <tr><td>Thumbnail Design</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td></tr>
+
+    <tr class="group-row"><td colspan="5">Audio</td></tr>
+    <tr><td>Background Music</td><td>Free</td><td>Free</td><td>Free</td><td>Licensed</td></tr>
+    <tr><td>Sound Effects</td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+    <tr><td>Voiceover Sync</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+
+    <tr class="group-row"><td colspan="5">Extras</td></tr>
+    <tr><td>Animated Captions</td><td>Basic</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+    <tr><td>Platform Reformat</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td>1 Platform</td><td>3 Platforms</td></tr>
+    <tr><td>Source Files</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td></tr>
+    <tr><td>Priority Support</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="tick">✓</span></td></tr>
+  </tbody>
+</table>
+
+
+  
+
+</div>
+<!-- Notes -->
+  <div class="notes">
+    <h3>Terms &amp; Notes</h3>
+    <ul>
+      <li>All prices in Pakistani Rupees (PKR). Prices may vary based on raw footage complexity.</li>
+      <li>Client must provide all raw footage. Sorting through 1+ hour of footage incurs extra charge.</li>
+      <li>50% advance payment required before work begins. Balance due on final delivery.</li>
+      <li>Rush delivery within 24–48 hours available at +50% surcharge on any plan.</li>
+      <li>Extra revisions beyond the plan limit charged at PKR 300–500 per revision.</li>
+      <li>Payment accepted via EasyPaisa, JazzCash, or bank transfer.</li>
+      <li>Monthly bundle must be paid in full at the start of each month.</li>
+    </ul>
+  </div>
+
+  <footer class="footer">
+    <p>PixelPulse Productions · helping creators and businesses launch scroll-stopping social video every month.</p>
+    <div class="footer-links">
+      <span>Phone: <a href="https://wa.me/923339353205" target="_blank" rel="noopener">+92 333 935 3205</a></span>
+      <span>Email: <a href="mailto:pixelpulseproductions91@gmail.com">pixelpulseproductions91@gmail.com</a></span>
+      <span>EasyPaisa · JazzCash · Bank transfer</span>
+    </div>
+    <div class="footer-note">© 2026 PixelPulse Productions. All pricing shown in PKR.</div>
+  </footer>
+</body>
+</html>
